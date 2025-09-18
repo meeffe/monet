@@ -96,31 +96,31 @@ class MoneteasyActiveOfferFetcher:
 
             if offset == 0 and dealer_data: dealer_name = dealer_data.get('name', 'Unknown')
             if not offers_batch:
-                print("✅ Brak więcej aktywnych ofert - koniec.")
+                print("Brak więcej aktywnych ofert - koniec.")
                 break
 
-            print(f"📦 Pobrano {len(offers_batch)} aktywnych ofert.")
+            print(f"Pobrano {len(offers_batch)} aktywnych ofert.")
             all_offers.extend(offers_batch)
 
             if max_offers and len(all_offers) >= max_offers:
-                print(f"🛑 Osiągnięto limit {max_offers} ofert.")
+                print(f"Osiągnięto limit {max_offers} ofert.")
                 break
             if len(offers_batch) < batch_size: break
             offset += batch_size
             sleep(0.5)
 
-        print(f"\n📊 PODSUMOWANIE: Pobrano {len(all_offers)} AKTYWNYCH ofert od '{dealer_name}'")
+        print(f"\nPODSUMOWANIE: Pobrano {len(all_offers)} AKTYWNYCH ofert od '{dealer_name}'")
         if all_offers:
             safe_name = dealer_name.replace(".", "_").replace("/", "_").replace(" ", "_")
             filename = f"dealer_{self.dealer_id}_{safe_name}_ACTIVE_offers.json"
             with open(filename, 'w', encoding='utf-8') as f:
                 json.dump({"metadata": {"total": len(all_offers)}, "offers": all_offers}, f, indent=2,
                           ensure_ascii=False)
-            print(f"💾 Zapisano do: {filename}")
+            print(f"Zapisano do: {filename}")
 
 
 if __name__ == "__main__":
     fetcher = MoneteasyActiveOfferFetcher(dealer_id=DEALER_ID_TO_FETCH)
     if fetcher.authenticate():
         fetcher.get_all_active_offers()
-    print("\n🎉🎉🎉 ZADANIE ZAKOŃCZONE! 🎉🎉🎉")
+    print("ZADANIE ZAKOŃCZONE!")
