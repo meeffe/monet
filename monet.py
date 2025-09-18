@@ -49,7 +49,7 @@ class MoneteasyActiveOfferFetcher:
 
         print(f"\n🚀 Pobieranie WYŁĄCZNIE AKTYWNYCH ofert dla dealera ID: {self.dealer_id}...")
         while True:
-            # --- OFICJALNE ZAPYTANIE ZALECANE PRZEZ SUPPORT ---
+            
             ACTIVE_OFFERS_QUERY = f"""
             query {{
                 dealer(id: {self.dealer_id}) {{
